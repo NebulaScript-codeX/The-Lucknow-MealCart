@@ -9,7 +9,7 @@ const DB_URL =
 
 async function connectToDB() {
   try {
-    console.log("🔍 DB_URL starts with:", DB_URL.substring(0, 30));
+    console.log("🔍 Connecting with configured MongoDB URI...");
 
     await mongoose.connect(DB_URL);
 

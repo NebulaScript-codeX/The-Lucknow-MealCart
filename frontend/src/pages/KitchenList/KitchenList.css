@@ -291,3 +291,292 @@
     padding: 30px 6% 70px;
   }
 }
+
+.provider-kitchens-heading,
+.kaggle-listings-heading {
+  margin: 0 auto 28px;
+  max-width: 760px;
+  text-align: center;
+}
+
+.provider-kitchens-label {
+  display: inline-block;
+  color: var(--brand-orange-dark);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.provider-kitchens-heading h2,
+.kaggle-listings-heading h2 {
+  margin: 8px 0;
+  color: var(--text-dark);
+  font-size: clamp(24px, 3vw, 34px);
+}
+
+.provider-kitchens-heading p,
+.kaggle-listings-heading p {
+  margin: 0;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.kaggle-listings-section {
+  padding: 64px 8% 90px;
+  background: #fffaf6;
+  border-top: 1px solid #f3e8df;
+}
+
+.kaggle-listing-controls {
+  display: grid;
+  grid-template-columns: minmax(220px, 2fr) minmax(160px, 1fr) minmax(170px, 1fr);
+  gap: 14px;
+  max-width: 1000px;
+  margin: 0 auto 24px;
+}
+
+.kaggle-listing-controls label {
+  display: grid;
+  gap: 7px;
+  color: #4a403a;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.kaggle-listing-controls input,
+.kaggle-listing-controls select {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid #e8ddd5;
+  border-radius: 10px;
+  padding: 0 12px;
+  background: #fff;
+  color: var(--text-dark);
+  font: inherit;
+}
+
+.kaggle-listing-controls input:focus,
+.kaggle-listing-controls select:focus {
+  border-color: var(--brand-orange);
+  outline: 3px solid rgba(255, 107, 26, 0.14);
+}
+
+.kaggle-result-count {
+  margin: 0 0 14px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.kaggle-restaurant-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.kaggle-restaurant-card {
+  min-width: 0;
+  border: 1px solid #eee4dd;
+  border-radius: 16px;
+  padding: 20px;
+  background: #fff;
+  box-shadow: 0 6px 20px rgba(46, 34, 24, 0.04);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.kaggle-restaurant-card:hover {
+  transform: translateY(-3px);
+  border-color: #f3c7a8;
+  box-shadow: 0 12px 28px rgba(46, 34, 24, 0.09);
+}
+
+.kaggle-restaurant-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.kaggle-source-badge {
+  border-radius: 999px;
+  padding: 5px 9px;
+  background: var(--brand-orange-light);
+  color: var(--brand-orange-dark);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.kaggle-rating {
+  flex: 0 0 auto;
+  color: #7a4a00;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.kaggle-restaurant-card h3 {
+  margin: 0 0 7px;
+  color: var(--text-dark);
+  font-size: 18px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.kaggle-cuisines {
+  min-height: 40px;
+  margin: 0 0 16px;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.kaggle-restaurant-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 10px;
+  margin: 0;
+}
+
+.kaggle-restaurant-details div:last-child {
+  grid-column: 1 / -1;
+}
+
+.kaggle-restaurant-details dt {
+  margin-bottom: 3px;
+  color: #81766f;
+  font-size: 11px;
+}
+
+.kaggle-restaurant-details dd {
+  margin: 0;
+  color: #302923;
+  font-size: 13px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.kaggle-safety {
+  margin: 15px 0 0;
+  border-top: 1px solid #f0e9e3;
+  padding-top: 12px;
+  color: #5e554f;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.kaggle-listing-disclaimer {
+  margin: 15px 0 0;
+  border-radius: 9px;
+  padding: 10px;
+  background: #f8f6f4;
+  color: #6d625b;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.kaggle-listings-state {
+  border: 1px solid #eee4dd;
+  border-radius: 14px;
+  padding: 36px 20px;
+  background: #fff;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.kaggle-listings-error {
+  margin-bottom: 20px;
+  border-color: #f1c7c7;
+  color: #aa3434;
+}
+
+.kaggle-listings-error p {
+  margin: 0 0 12px;
+}
+
+.kaggle-listings-error button,
+.kaggle-pagination button {
+  border: 1px solid #f0b185;
+  border-radius: 8px;
+  padding: 9px 14px;
+  background: #fff;
+  color: var(--brand-orange-dark);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.kaggle-listings-error button:hover,
+.kaggle-pagination button:not(:disabled):hover {
+  background: var(--brand-orange-light);
+}
+
+.kaggle-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 28px;
+  color: #5e554f;
+  font-size: 14px;
+}
+
+.kaggle-pagination button:disabled {
+  border-color: #e7e2de;
+  color: #a9a19b;
+  cursor: not-allowed;
+}
+
+.kaggle-restaurant-skeleton {
+  min-height: 260px;
+  border: 1px solid #eee4dd;
+  border-radius: 16px;
+  background: linear-gradient(90deg, #f8f5f2 25%, #f0ece8 37%, #f8f5f2 63%);
+  background-size: 400% 100%;
+  animation: kaggleShimmer 1.4s ease infinite;
+}
+
+@keyframes kaggleShimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .kaggle-listings-section {
+    padding: 48px 6% 64px;
+  }
+
+  .kaggle-listing-controls {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .kaggle-listing-controls label:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 480px) {
+  .kaggle-listing-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .kaggle-listing-controls label:first-child {
+    grid-column: auto;
+  }
+
+  .kaggle-pagination {
+    gap: 8px;
+    font-size: 12px;
+  }
+
+  .kaggle-pagination button {
+    padding: 8px 10px;
+  }
+}

@@ -332,6 +332,14 @@ Users can search using:
 | GET    | `/api/v1/kitchen/:kitchenId` |
 | GET    | `/api/v1/kitchen/all`        |
 
+### Kaggle Restaurant Listings
+
+| Method | Endpoint                         | Description                                      |
+| ------ | -------------------------------- | ------------------------------------------------ |
+| GET    | `/api/v1/kaggle-restaurants`     | Browse separate Kaggle restaurant listings      |
+
+Supported query parameters: `page`, `limit` (maximum 100), `search` (name or cuisine), `name`, `cuisine`, `location`, and `sort` (`rating_asc` or `rating_desc`). The response contains `data` and `pagination` with `page`, `limit`, `totalRecords`, and `totalPages`. These records are dataset listings, not provider-owned kitchens.
+
 ### Meal Routes
 
 | Method | Endpoint                           |

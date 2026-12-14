@@ -141,6 +141,52 @@ function KitchenCard({ kitchen, index }) {
   );
 }
 
+function KaggleRestaurantCard({ restaurant }) {
+  const cuisines = Array.isArray(restaurant.cuisines)
+    ? restaurant.cuisines.join(", ")
+    : "";
+
+  return (
+    <article className="kaggle-restaurant-card">
+      <div className="kaggle-restaurant-card-top">
+        <span className="kaggle-source-badge">Kaggle dataset listing</span>
+        <span className="kaggle-rating">
+          ★ {Number(restaurant.rating).toFixed(1)}
+        </span>
+      </div>
+
+      <h3>{restaurant.restaurantName}</h3>
+      <p className="kaggle-cuisines">{cuisines || "Cuisine not specified"}</p>
+
+      <dl className="kaggle-restaurant-details">
+        <div>
+          <dt>Average price</dt>
+          <dd>₹{Number(restaurant.averagePrice).toLocaleString("en-IN")} for one</dd>
+        </div>
+        <div>
+          <dt>Average delivery time</dt>
+          <dd>{restaurant.averageDeliveryTime}</dd>
+        </div>
+        <div>
+          <dt>Location</dt>
+          <dd>{restaurant.location}</dd>
+        </div>
+      </dl>
+
+      {restaurant.safetyMeasure && (
+        <p className="kaggle-safety">
+          <strong>Dataset safety information:</strong> {restaurant.safetyMeasure}
+        </p>
+      )}
+
+      <p className="kaggle-listing-disclaimer">
+        Dataset listing only — not a registered Meal Cart provider. Menu,
+        availability, and ordering are not provided here.
+      </p>
+    </article>
+  );
+}
+
 // =====================================================
 // MAIN COMPONENT
 // =====================================================
@@ -150,6 +196,20 @@ export default function KitchenList() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [search, setSearch] = useState("");
+  const [restaurants, setRestaurants] = useState([]);
+  const [restaurantsLoading, setRestaurantsLoading] = useState(true);
+  const [restaurantsError, setRestaurantsError] = useState("");
+  const [restaurantSearch, setRestaurantSearch] = useState("");
+  const [restaurantLocation, setRestaurantLocation] = useState("Lucknow");
+  const [restaurantSort, setRestaurantSort] = useState("");
+  const [restaurantPage, setRestaurantPage] = useState(1);
+  const [restaurantPagination, setRestaurantPagination] = useState({
+    page: 1,
+    limit: 12,
+    totalRecords: 0,
+    totalPages: 0,
+  });
+  const [restaurantRetry, setRestaurantRetry] = useState(0);
 
   // ===================================================
   // FETCH KITCHENS
@@ -209,6 +269,53 @@ export default function KitchenList() {
     };
   }, []);
 
+  useEffect(() => {
+    const controller = new AbortController();
+    const timer = setTimeout(async () => {
+      setRestaurantsLoading(true);
+      setRestaurantsError("");
+
+      try {
+        const response = await axiosInstance.get("/kaggle-restaurants", {
+          params: {
+            page: restaurantPage,
+            limit: 12,
+            search: restaurantSearch.trim() || undefined,
+            location: restaurantLocation.trim() || undefined,
+            sort: restaurantSort || undefined,
+          },
+          signal: controller.signal,
+        });
+
+        setRestaurants(response.data.data || []);
+        setRestaurantPagination(response.data.pagination);
+      } catch (requestError) {
+        if (controller.signal.aborted) return;
+        console.error("Fetch Kaggle Restaurants Error:", requestError);
+        setRestaurantsError(
+          requestError?.response?.data?.message ||
+            "Unable to load restaurant listings. Please try again.",
+        );
+        setRestaurants([]);
+      } finally {
+        if (!controller.signal.aborted) {
+          setRestaurantsLoading(false);
+        }
+      }
+    }, 250);
+
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [
+    restaurantPage,
+    restaurantSearch,
+    restaurantLocation,
+    restaurantSort,
+    restaurantRetry,
+  ]);
+
   // ===================================================
   // SEARCH FILTER
   // ===================================================
@@ -252,15 +359,15 @@ export default function KitchenList() {
       ================================================= */}
 
       <section className="kitchen-list-hero">
-        <span className="kitchen-list-tag">✦ All Kitchens</span>
+        <span className="kitchen-list-tag">✦ Meal Cart Marketplace</span>
 
         <h1>
-          Discover the Best <span>Home Kitchens</span> Near You
+          Discover Registered <span>Provider Kitchens</span>
         </h1>
 
         <p>
-          Real chefs, freshly prepared meals — explore kitchens and discover
-          what's cooking today.
+          Explore kitchens registered by Meal Cart providers and browse their
+          available meals.
         </p>
 
         {/* SEARCH */}
@@ -318,6 +425,12 @@ export default function KitchenList() {
       ================================================= */}
 
       <section className="kitchen-list-section">
+        <div className="provider-kitchens-heading">
+          <span className="provider-kitchens-label">Meal Cart marketplace</span>
+          <h2>Provider-owned kitchens</h2>
+          <p>These kitchens are registered and managed by Meal Cart providers.</p>
+        </div>
+
         {/* ERROR */}
         {error && <div className="kitchen-error">{error}</div>}
 
@@ -361,6 +474,126 @@ export default function KitchenList() {
               />
             ))}
           </div>
+        )}
+      </section>
+
+      <section
+        className="kaggle-listings-section"
+        aria-labelledby="kaggle-listings-title"
+      >
+        <div className="kaggle-listings-heading">
+          <span className="provider-kitchens-label">
+            Independent dataset listings
+          </span>
+          <h2 id="kaggle-listings-title">More restaurants to discover</h2>
+          <p>
+            Restaurant details sourced from Kaggle. These listings are separate
+            from Meal Cart providers and do not support ordering.
+          </p>
+        </div>
+
+        <div className="kaggle-listing-controls">
+          <label>
+            <span>Search restaurants or cuisines</span>
+            <input
+              type="search"
+              value={restaurantSearch}
+              onChange={(event) => {
+                setRestaurantSearch(event.target.value);
+                setRestaurantPage(1);
+              }}
+              placeholder="e.g. kebab, pizza"
+            />
+          </label>
+
+          <label>
+            <span>Location</span>
+            <input
+              type="search"
+              value={restaurantLocation}
+              onChange={(event) => {
+                setRestaurantLocation(event.target.value);
+                setRestaurantPage(1);
+              }}
+              placeholder="All locations"
+            />
+          </label>
+
+          <label>
+            <span>Sort by rating</span>
+            <select
+              value={restaurantSort}
+              onChange={(event) => {
+                setRestaurantSort(event.target.value);
+                setRestaurantPage(1);
+              }}
+            >
+              <option value="">Restaurant name</option>
+              <option value="rating_desc">Highest rating</option>
+              <option value="rating_asc">Lowest rating</option>
+            </select>
+          </label>
+        </div>
+
+        {restaurantsError && (
+          <div
+            className="kaggle-listings-state kaggle-listings-error"
+            role="alert"
+          >
+            <p>{restaurantsError}</p>
+            <button
+              type="button"
+              onClick={() => setRestaurantRetry((value) => value + 1)}
+            >
+              Try again
+            </button>
+          </div>
+        )}
+
+        {restaurantsLoading ? (
+          <div className="kaggle-restaurant-grid" aria-label="Loading restaurants">
+            {Array.from({ length: 6 }).map((_, index) => (
+              <div className="kaggle-restaurant-skeleton" key={index} />
+            ))}
+          </div>
+        ) : restaurantsError ? null : restaurants.length === 0 ? (
+          <div className="kaggle-listings-state">
+            No dataset listings match those filters.
+          </div>
+        ) : (
+          <>
+            <p className="kaggle-result-count">
+              Showing {(restaurantPage - 1) * restaurantPagination.limit + 1}–
+              {(restaurantPage - 1) * restaurantPagination.limit + restaurants.length} of{" "}
+              {restaurantPagination.totalRecords} listings
+            </p>
+            <div className="kaggle-restaurant-grid">
+              {restaurants.map((restaurant) => (
+                <KaggleRestaurantCard key={restaurant._id} restaurant={restaurant} />
+              ))}
+            </div>
+            {restaurantPagination.totalPages > 1 && (
+              <nav className="kaggle-pagination" aria-label="Restaurant listing pages">
+                <button
+                  type="button"
+                  disabled={restaurantPage <= 1}
+                  onClick={() => setRestaurantPage((page) => page - 1)}
+                >
+                  Previous
+                </button>
+                <span>
+                  Page {restaurantPagination.page} of {restaurantPagination.totalPages}
+                </span>
+                <button
+                  type="button"
+                  disabled={restaurantPage >= restaurantPagination.totalPages}
+                  onClick={() => setRestaurantPage((page) => page + 1)}
+                >
+                  Next
+                </button>
+              </nav>
+            )}
+          </>
         )}
       </section>
 

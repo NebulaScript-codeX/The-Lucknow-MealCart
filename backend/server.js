@@ -14,6 +14,7 @@ const connectToDB = require("./src/config/connectToDB");
 // Import Routes
 const authRoutes = require("./src/routes/authRoutes");
 const kitchenRoutes = require("./src/routes/kitchenRoutes");
+const kaggleRestaurantRoutes = require("./src/routes/kaggleRestaurantRoutes");
 const mealRoutes = require("./src/routes/mealRoutes");
 const orderRoutes = require("./src/routes/orderRoutes");
 const planRoutes = require("./src/routes/planRoutes");
@@ -73,6 +74,7 @@ app.get("/health", (req, res) => {
 // Routes
 app.use("/api/v1/auth", authRoutes);
 app.use("/api/v1/kitchen", kitchenRoutes);
+app.use("/api/v1/kaggle-restaurants", kaggleRestaurantRoutes);
 app.use("/api/v1/meal", mealRoutes);
 app.use("/api/v1/order", orderRoutes);
 app.use("/api/v1/plan", planRoutes);
